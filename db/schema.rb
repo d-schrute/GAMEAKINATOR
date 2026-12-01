@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_01_112336) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_01_132255) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -38,8 +38,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_01_112336) do
     t.bigint "chat_id", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.boolean "disliked", default: false
-    t.boolean "liked", default: false
     t.index ["chat_id"], name: "index_recommendations_on_chat_id"
   end
 

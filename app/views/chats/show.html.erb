@@ -1,0 +1,16 @@
+<div class="container py-5" style="max-width: 700px;">
+  <%= link_to "My chats", chats_path, class: "text-decoration-none" %>
+  <h1 class="h3 my-3"><%= @chat.title %></h1>
+
+  <% @messages.each do |message| %>
+    <div class="d-flex <%= message.role == 'user' ? 'justify-content-end' : 'justify-content-start' %> mb-2">
+      <div class="p-3 rounded <%= message.role == 'user' ? 'bg-primary text-white' : 'bg-light' %>" style="max-width: 75%;">
+        <%= message.content %>
+      </div>
+    </div>
+  <% end %>
+  <%= form_with model: [@chat, Message.new], class: "mt-4 d-flex gap-2" do |f| %>
+    <%= f.text_field :content, class: "form-control", placeholder: "Write your message..." %>
+    <%= f.submit "Send", class: "btn btn-primary" %>
+  <% end %>
+</div>
