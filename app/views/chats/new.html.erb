@@ -1,10 +1,35 @@
-<div class="container py-5" style="max-width: 700px;">
+<div class="container py-5" style="max-width: 900px;">
   <h1 class="mb-4">New Chat</h1>
-  <p class="text-muted">Tell me what you are searching for...</p>
 
-  <%= form_with url: chats_path, method: :post do |f| %>
-    <%= f.text_area :content, rows: 4, class: "form-control mb-3",
-          placeholder: "Ex : I search for a PS5 RPG game" %>
-    <%= f.submit "Start", class: "btn btn-primary" %>
-  <% end %>
+  <div class="row g-4">
+    <div class="col-md-6">
+      <div class="card h-100 p-4">
+        <h2 class="h5">Free chat</h2>
+        <p class="text-muted">Talk directly with the AI.</p>
+        <%= form_with url: chats_path, method: :post do |f| %>
+          <%= f.text_area :content, rows: 4, class: "form-control mb-3",
+                placeholder: "Ex : What's a good game to play with friends?" %>
+          <%= f.submit "Start", class: "btn btn-outline-primary w-100" %>
+        <% end %>
+      </div>
+    </div>
+
+    <div class="col-md-6">
+      <div class="card h-100 p-4">
+        <h2 class="h5">Get recommendations</h2>
+        <p class="text-muted">Answer a few questions, the AI finds your game.</p>
+        <%= form_with url: chats_path, method: :post do |f| %>
+          <%= f.label :genre, "Which genre do you want?", class: "form-label" %>
+          <%= f.select :genre, Chat::GENRES, { prompt: "Choose a genre" }, class: "form-select mb-3" %>
+
+          <%= f.label :platform, "Which platform do you want?", class: "form-label" %>
+          <%= f.select :platform, Chat::PLATFORMS, { prompt: "Choose a platform" }, class: "form-select mb-3" %>
+
+          <%= f.text_area :content, rows: 2, class: "form-control mb-3",
+                placeholder: "Anything else? (optional)" %>
+          <%= f.submit "Find my game", class: "btn btn-primary w-100" %>
+        <% end %>
+      </div>
+    </div>
+  </div>
 </div>
