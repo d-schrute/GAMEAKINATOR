@@ -1,0 +1,5 @@
+<% flash.each do |type, msg| %>
+  <div class="alert <%= type == 'notice' ? 'alert-success' : 'alert-danger' %> m-0 rounded-0">
+    <%= msg %>
+  </div>
+<% end %>
