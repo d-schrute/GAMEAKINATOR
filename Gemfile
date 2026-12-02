@@ -2,6 +2,7 @@ source "https://rubygems.org"
 
 gem "devise"
 gem "ruby_llm", "~> 1.16.0"
+gem "redcarpet"
 
 # Bundle edge Rails instead: gem "rails", github: "rails/rails", branch: "main"
 gem "rails", "~> 8.1.4", ">= 8.1.4.1"
