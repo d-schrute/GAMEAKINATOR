@@ -1,0 +1,31 @@
+<div class="bg-light border-end p-3"
+       style="width: 260px; min-width: 260px; height: calc(100vh - 56px); overflow-y: auto; position: sticky; top: 0;">
+
+<div class="d-flex justify-content-between align-items-center mb-2 ps-2">
+  <h2 class="h5 fw-bold m-0">My chats</h2>
+<%= link_to new_chat_path, class: "btn btn-sm border-0 text-success px-0 d-flex justify-content-center", style: "width: 36px;", title: "New chat" do %>
+    <i class="fa-solid fa-circle-plus fs-5"></i>
+  <% end %>
+</div>
+
+  <% chats = current_user.chats.order(updated_at: :desc) %>
+
+  <% if chats.empty? %>
+    <p class="text-muted small">No chats yet.</p>
+  <% else %>
+    <% chats.each do |chat| %>
+      <% active = current_page?(chat_path(chat)) %>
+      <div class="d-flex align-items-center mb-1 rounded-5 <%= active ? 'bg-primary' : '' %>">
+        <%= link_to chat.title, chat_path(chat),
+              class: "flex-grow-1 text-truncate px-2 py-2 text-decoration-none #{active ? 'text-white' : 'text-dark'}" %>
+
+        <%= button_to chat_path(chat), method: :delete,
+              class: "btn btn-sm border-0 px-0 d-flex justify-content-center #{active ? 'text-white' : 'text-muted'}",
+              style: "width: 36px;",
+              form: { data: { turbo_confirm: "Delete this chat?" } } do %>
+                    <i class="fa-solid fa-circle-xmark"></i>
+        <% end %>
+      </div>
+    <% end %>
+  <% end %>
+</div>

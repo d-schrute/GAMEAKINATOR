@@ -1,5 +1,11 @@
-<nav class="navbar navbar-expand bg-dark navbar-dark px-4">
+<nav class="navbar navbar-expand bg-light border-bottom px-4">
   <%= link_to "GameAkinator", root_path, class: "navbar-brand" %>
+
+  <% if content_for?(:navbar_title) %>
+  <span class="navbar-text position-absolute start-50 translate-middle-x">
+    <%= yield :navbar_title %>
+  </span>
+<% end %>
 
   <div class="navbar-nav ms-auto align-items-center">
     <% if user_signed_in? %>
@@ -7,7 +13,7 @@
       <%= link_to "Log out", destroy_user_session_path, class: "nav-link",
             data: { turbo_method: :delete } %>
     <% else %>
-      <%= link_to "Log in", new_user_session_path, class: "nav-link" %>
+      <%= link_to "Log in", new_user_session_path, class: "nav-link text-dark" %>
       <%= link_to "Sign up", new_user_registration_path, class: "btn btn-primary btn-sm ms-2" %>
     <% end %>
   </div>
