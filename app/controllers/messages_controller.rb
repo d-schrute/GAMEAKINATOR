@@ -5,7 +5,12 @@ class MessagesController < ApplicationController
     @message.role = "user"
 
     if @message.save
-      redirect_to chat_path(@chat)
+      @assistant_message = @chat.generate_ai_answer!
+
+      respond_to do |format|
+        format.turbo_stream
+        format.html { redirect_to chat_path(@chat)}
+      end
     else
       redirect_to chat_path(@chat), alert: "The message can't be empty"
     end

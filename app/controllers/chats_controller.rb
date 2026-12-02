@@ -35,8 +35,12 @@ class ChatsController < ApplicationController
       return
     end
 
+
     @chat = current_user.chats.create(title: content.truncate(40))
     @chat.messages.create(role: "user", content: content)
+    @chat.generate_ai_answer!
+
+
     redirect_to chat_path(@chat)
   end
 
@@ -52,6 +56,7 @@ class ChatsController < ApplicationController
     )
     content = "I'm looking for a #{params[:genre]} game on #{params[:platform]}. #{params[:content]}".strip
     @chat.messages.create(role: "user", content: content)
+    @chat.generate_ai_answer!
     redirect_to chat_path(@chat)
   end
 end
