@@ -6,7 +6,7 @@ class ChatsController < ApplicationController
   def destroy
     @chat = current_user.chats.find(params[:id])
     @chat.destroy
-    redirect_to chats_path, status: :see_other
+    redirect_to new_chat_path, notice: "Chat deleted", status: :see_other
   end
 
   def new
