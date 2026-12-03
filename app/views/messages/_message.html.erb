@@ -1,5 +1,5 @@
-<div class="d-flex <%= message.role == 'user' ? 'justify-content-end' : 'justify-content-start' %> mb-2">
+<div id="<%= dom_id(message) %>" class="d-flex <%= message.role == 'user' ? 'justify-content-end' : 'justify-content-start' %> mb-2">
   <div class="message-bubble p-3 rounded-5 <%= message.role == 'user' ? 'bg-secondary text-white' : 'bg-light' %>" style="max-width: 75%;">
-    <%= render_markdown(message.content) %>
+    <%= message.content.present? ? render_markdown(message.content) : "..." %>
   </div>
 </div>
