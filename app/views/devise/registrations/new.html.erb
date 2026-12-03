@@ -1,25 +1,43 @@
-<h2>Sign up with GAMEAKINATOR</h2>
+<div class="container py-5" style="max-width: 600px;">
+  <h1 class="fw-bold mb-1">Sign up with GAMEAKINATOR</h1>
+  <p class="text-muted mb-4">Create your account and let the AI find your next favorite game.</p>
 
-<%= simple_form_for(resource, as: resource_name, url: registration_path(resource_name)) do |f| %>
-  <%= f.error_notification %>
+  <%= simple_form_for(resource, as: resource_name, url: registration_path(resource_name)) do |f| %>
+    <%= f.error_notification %>
 
-  <div class="form-inputs">
-    <%= f.input :email,
-                required: true,
-                autofocus: true,
-                input_html: { autocomplete: "email" }%>
-    <%= f.input :password,
-                required: true,
-                hint: ("#{@minimum_password_length} characters minimum" if @minimum_password_length),
-                input_html: { autocomplete: "new-password" } %>
-    <%= f.input :password_confirmation,
-                required: true,
-                input_html: { autocomplete: "new-password" } %>
+    <!-- Account -->
+    <div class="card border-0 shadow-sm rounded-4 p-4 mb-4">
+      <h2 class="h5 fw-bold mb-3">🔒 Account</h2>
+
+      <%= f.input :email,
+            required: true,
+            autofocus: true,
+            input_html: { autocomplete: "email" } %>
+      <%= f.input :password,
+            required: true,
+            hint: ("#{@minimum_password_length} characters minimum" if @minimum_password_length),
+            input_html: { autocomplete: "new-password" } %>
+      <%= f.input :password_confirmation,
+            label: "Confirm password",
+            required: true,
+            input_html: { autocomplete: "new-password" } %>
+    </div>
+
+    <!-- Gaming tastes -->
+    <div class="card border-0 shadow-sm rounded-4 p-4 mb-4">
+      <h2 class="h5 fw-bold mb-1">🎮 My gaming tastes</h2>
+      <p class="text-muted small mb-3">Optional: the AI uses them to recommend games you'll love.</p>
+
+      <%= f.input :liked_game, label: "A game I loved",
+            placeholder: "Ex: Elden Ring" %>
+      <%= f.input :disliked_game, label: "A game I didn't like",
+            placeholder: "Ex: FIFA 24" %>
+    </div>
+
+    <%= f.button :submit, "Sign up", class: "btn btn-success rounded-pill w-100 mb-3" %>
+  <% end %>
+
+  <div class="text-center small">
+    <%= render "devise/shared/links" %>
   </div>
-
-  <div class="form-actions">
-    <%= f.button :submit, "Sign up" %>
-  </div>
-<% end %>
-
-<%= render "devise/shared/links" %>
+</div>
