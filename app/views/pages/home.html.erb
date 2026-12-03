@@ -1,2 +1,49 @@
-<h1>Pages#home</h1>
-<p>Find me in app/views/pages/home.html.erb</p>
+<div class="container py-5">
+
+  <!-- Hero -->
+  <div class="text-center mb-5">
+    <h1 class="display-5 fw-bold mb-3">🎮 Find your next favorite game</h1>
+    <p class="lead text-muted mb-4">
+      GameAkinator is your AI gaming buddy. Tell it what you like, it finds the perfect game for you.
+    </p>
+    <% if user_signed_in? %>
+      <%= link_to "Start a chat", new_chat_path, class: "btn btn-success btn-lg rounded-pill px-5" %>
+    <% else %>
+      <%= link_to "Get started, it's free", new_user_registration_path, class: "btn btn-success btn-lg rounded-pill px-5" %>
+    <% end %>
+  </div>
+
+  <!-- Daily suggestions -->
+  <% if @daily_suggestions.any? %>
+    <h2 class="fw-bold mb-1">🔥 Today's picks</h2>
+    <p class="text-muted mb-4">6 games chosen by our AI, renewed every day.</p>
+
+    <div class="row g-4">
+      <% @daily_suggestions.each do |game| %>
+        <div class="col-md-6 col-xl-4">
+          <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden game-card">
+            <% if game.image_url.present? %>
+              <%= image_tag game.image_url, alt: game.game_title, class: "game-card-img" %>
+            <% else %>
+              <div class="game-card-img d-flex align-items-center justify-content-center bg-secondary-subtle fs-1">🎮</div>
+            <% end %>
+
+            <div class="card-body">
+              <h3 class="h5 fw-bold mb-2"><%= game.game_title %></h3>
+              <div class="mb-2">
+                <span class="badge rounded-pill text-bg-primary"><%= game.genre %></span>
+                <span class="badge rounded-pill text-bg-light border"><%= game.platform %></span>
+              </div>
+              <p class="text-muted small m-0"><%= game.reason %></p>
+            </div>
+          </div>
+        </div>
+      <% end %>
+    </div>
+
+    <p class="text-center text-muted small mt-4">
+      Game data and images from <%= link_to "RAWG", "https://rawg.io", target: "_blank" %>
+    </p>
+  <% end %>
+
+</div>

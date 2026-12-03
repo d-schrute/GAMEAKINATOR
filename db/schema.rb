@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_02_105525) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_03_111724) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -22,6 +22,18 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_02_105525) do
     t.string "platform"
     t.string "genre"
     t.index ["user_id"], name: "index_chats_on_user_id"
+  end
+
+  create_table "daily_suggestions", force: :cascade do |t|
+    t.string "game_title"
+    t.string "genre"
+    t.string "platform"
+    t.text "reason"
+    t.string "image_url"
+    t.date "suggested_on"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["suggested_on"], name: "index_daily_suggestions_on_suggested_on"
   end
 
   create_table "messages", force: :cascade do |t|
