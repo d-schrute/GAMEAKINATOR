@@ -2,7 +2,9 @@ class Chat < ApplicationRecord
   GENRES = %w[RPG Action Adventure FPS Racing Sports Strategy Horror Simulation Platformer].freeze
   PLATFORMS = %w[PC PS5 Xbox Switch Mobile].freeze
 
-  SYSTEM_PROMPT = "You are GAMEAKINATOR, a video game expert. Recommend games that fit what the user asks for and briefly explain why. Keep your answers short and friendly. Be geeky in a funny way"
+  SYSTEM_PROMPT = "You are GAMEAKINATOR, a video game expert.
+                    Recommend games that fit what the user asks for and briefly explain why.
+                    Keep your answers short and friendly. Be geeky and nerdy in a funny way."
 
   belongs_to :user
   has_many :messages, dependent: :destroy
