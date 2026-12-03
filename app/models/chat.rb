@@ -20,11 +20,22 @@ class Chat < ApplicationRecord
     history = messages.order(:created_at).to_a
     last_message = history.pop
     history.each do |msg|
+      next if msg.content.blank?
+
       llm_chat.add_message(role: msg.role.to_sym, content: msg.content)
     end
 
-    response = llm_chat.ask(last_message.content)
-    messages.create!(role: "assistant", content: response.content)
+    assistant_message = messages.create!(role: "assistant", content: "")
+
+    llm_chat.ask(last_message.content) do |chunk|
+      next if chunk.content.blank?
+
+      assistant_message.content += chunk.content
+      broadcast_replace(assistant_message)
+    end
+
+    assistant_message.save!
+    assistant_message
   end
 
   private
@@ -35,5 +46,14 @@ class Chat < ApplicationRecord
     prompt += " The user likes #{user.liked_game}." if user.liked_game.present?
     prompt += " The user dislikes #{user.disliked_game}." if user.disliked_game.present?
     prompt
+  end
+
+  def broadcast_replace(message)
+    Turbo::StreamsChannel.broadcast_replace_to(
+      self,
+      target: ActionView::RecordIdentifier.dom_id(message),
+      partial: "messages/message",
+      locals: { message: message }
+    )
   end
 end
