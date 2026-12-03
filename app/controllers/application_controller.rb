@@ -18,4 +18,5 @@ class ApplicationController < ActionController::Base
     devise_parameter_sanitizer.permit(:sign_up, keys: [:liked_game, :disliked_game])
     devise_parameter_sanitizer.permit(:account_update, keys: [:liked_game, :disliked_game])
   end
+
 end
