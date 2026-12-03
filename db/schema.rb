@@ -24,6 +24,18 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_03_105638) do
     t.index ["user_id"], name: "index_chats_on_user_id"
   end
 
+  create_table "daily_suggestions", force: :cascade do |t|
+    t.string "game_title"
+    t.string "genre"
+    t.string "platform"
+    t.text "reason"
+    t.string "image_url"
+    t.date "suggested_on"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["suggested_on"], name: "index_daily_suggestions_on_suggested_on"
+  end
+
   create_table "messages", force: :cascade do |t|
     t.text "content"
     t.string "role"
