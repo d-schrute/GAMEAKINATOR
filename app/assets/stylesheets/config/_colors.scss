@@ -1,10 +1,12 @@
-// Define variables for your color scheme
+// Retro-Gaming-Farbpalette für GAMEAKINATOR
+$retro-red:    #FF0004;
+$retro-purple: #7A0080;
+$retro-yellow: #FFFF00;
+$retro-green:  #30C030;
+$retro-blue:   #002CFF;
+$retro-orange: #FF7E00;
 
-// For example:
-$red: #FD1015;
-$blue: #0D6EFD;
-$yellow: #FFC65A;
-$orange: #E67E22;
-$green: #1EDD88;
-$gray: #0E0000;
-$light-gray: #F4F4F4;
+// Neutrale Farben, damit die knalligen Farben wirken
+$retro-dark:   #1A1A2E;  // Textfarbe: fast schwarz
+$retro-cream:  #FFF9EC;  // Seitenhintergrund: Konsolen-Creme
+$retro-beige:  #F3EBD8;  // helle Flächen: Navbar, Sidebar, KI-Bubbles
