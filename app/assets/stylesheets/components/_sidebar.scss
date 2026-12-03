@@ -1,0 +1,45 @@
+.sidebar-retro {
+  width: 260px;
+  min-width: 260px;
+  height: calc(100vh - #{$navbar-height});
+  position: sticky;
+  top: $navbar-height;
+  overflow-y: auto;
+  padding: 1rem;
+  background-color: $retro-dark;
+
+  // Überschrift "My chats"
+  h2 {
+    color: $retro-yellow;
+  }
+
+  // "No chats yet."
+  .text-muted {
+    color: rgba(white, 0.5) !important;
+  }
+
+  // Eine Zeile pro Chat
+  .sidebar-chat {
+    border-radius: $border-radius;
+
+    &:hover {
+      background-color: rgba(white, 0.08);
+    }
+
+    // Der Chat, der gerade offen ist
+    &.active {
+      background-color: $primary;
+    }
+  }
+
+  // Der Link mit dem Chat-Titel
+  .sidebar-link {
+    color: rgba(white, 0.8);
+    text-decoration: none;
+  }
+
+  .sidebar-chat:hover .sidebar-link,
+  .sidebar-chat.active .sidebar-link {
+    color: white;
+  }
+}

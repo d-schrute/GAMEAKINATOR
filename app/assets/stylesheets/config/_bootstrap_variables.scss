@@ -4,25 +4,27 @@
 // 2. These variables are defined with default value (see https://robots.thoughtbot.com/sass-default)
 // 3. You can override them below!
 
-// General style
+// Schrift & Hintergrund
 $font-family-sans-serif: $body-font;
 $headings-font-family:   $headers-font;
-$body-bg:                $light-gray;
+$headings-font-weight:   700;
+$body-bg:                $retro-cream;
+$body-color:             $retro-dark;
 $font-size-base:         1rem;
 
-// Colors
-$body-color: $gray;
-$primary:    $blue;
-$success:    $green;
-$info:       $yellow;
-$danger:     $red;
-$warning:    $orange;
+// Farben (Bootstrap-Rollen)
+$primary:   $retro-blue;    // Buttons, Links, Badges, aktiver Chat
+$secondary: $retro-purple;  // deine eigenen Chat-Bubbles
+$success:   $retro-green;   // "Start a chat"-Button
+$danger:    $retro-red;     // Löschen, Fehlermeldungen
+$warning:   $retro-orange;
+$info:      $retro-yellow;
+$light:     $retro-beige;   // Navbar, Sidebar, KI-Bubbles (alles mit bg-light)
+$dark:      $retro-dark;
 
-// Buttons & inputs' radius
-$border-radius-sm:            .0625rem;
-$border-radius:               .125rem;
-$border-radius-lg:            .25rem;
-$border-radius-xl:            .5rem;
-$border-radius-xxl:           1rem;
-
-// Override other variables below!
+// Ecken: eher eckig, passend zum Pixel-Look
+$border-radius-sm:  0;
+$border-radius:     .25rem;
+$border-radius-lg:  .25rem;
+$border-radius-xl:  .5rem;
+$border-radius-xxl: .75rem;

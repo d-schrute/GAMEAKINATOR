@@ -1,12 +1,41 @@
-.navbar-lewagon {
-  justify-content: space-between;
-  background: white;
-}
+$navbar-height: 64px;
 
-.navbar-lewagon .navbar-collapse {
-  flex-grow: 0;
-}
+.navbar-retro {
+  height: $navbar-height;
+  background-color: $retro-dark;
 
-.navbar-lewagon .navbar-brand img {
-  width: 40px;
+  // Regenbogen-Streifen unten
+  border-bottom: 6px solid;
+  border-image: linear-gradient(
+    to right,
+    $retro-red    0%      16.66%,
+    $retro-orange 16.66%  33.33%,
+    $retro-yellow 33.33%  50%,
+    $retro-green  50%     66.66%,
+    $retro-blue   66.66%  83.33%,
+    $retro-purple 83.33%  100%
+  ) 1;
+
+  // Logo "GameAkinator"
+  .navbar-brand {
+    font-family: $headers-font;
+    font-weight: 700;
+    font-size: 1.6rem;
+    color: $retro-yellow;
+  }
+
+  // Chat-Titel in der Mitte
+  .navbar-text {
+    font-family: $headers-font;
+    color: white;
+  }
+
+  // "My profile", "Log out", "Log in"
+  .nav-link {
+    color: rgba(white, 0.8);
+
+    &:hover {
+      color: $retro-yellow;
+    }
+  }
 }
