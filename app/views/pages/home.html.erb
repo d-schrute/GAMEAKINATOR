@@ -9,7 +9,7 @@
     <% if user_signed_in? %>
       <%= link_to "Start a chat", new_chat_path, class: "btn btn-success btn-lg rounded-pill px-5 text-readable" %>
     <% else %>
-      <%= link_to "Get started, it's free", new_user_registration_path, class: "btn btn-success btn-lg rounded-pill px-5" %>
+      <%= link_to "Get started, it's free", new_user_registration_path, class: "btn btn-success btn-lg rounded-pill px-5 text-readable" %>
     <% end %>
   </div>
 
