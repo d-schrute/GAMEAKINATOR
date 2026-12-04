@@ -5,8 +5,8 @@
     <%= f.error_notification %>
 
     <!-- Gaming tastes -->
-    <div class="card border-0 shadow-sm rounded-4 p-4 mb-4">
-      <h2 class="h5 fw-bold mb-1">🎮 My gaming tastes</h2>
+    <div class="card border-0 shadow-sm rounded-4 p-4 mb-4 text-readable">
+      <h2 class="h5 fw-bold mb-1 text-readable">🎮 My gaming tastes</h2>
       <p class="text-muted small mb-3">The AI uses them to recommend games you'll love.</p>
 
       <%= f.input :liked_game, label: "A game I loved",
@@ -16,8 +16,8 @@
     </div>
 
     <!-- Account -->
-    <div class="card border-0 shadow-sm rounded-4 p-4 mb-4">
-      <h2 class="h5 fw-bold mb-3">🔒 Account</h2>
+    <div class="card border-0 shadow-sm rounded-4 p-4 mb-4 text-readable">
+      <h2 class="h5 fw-bold mb-3 text-readable">🔒 Account</h2>
 
       <%= f.input :email, required: true %>
       <%= f.input :password, label: "New password",
@@ -30,7 +30,7 @@
     </div>
 
     <!-- Confirmation -->
-    <div class="card border-0 shadow-sm rounded-4 p-4 mb-4">
+    <div class="card border-0 shadow-sm rounded-4 p-4 mb-4 text-readable">
       <%= f.input :current_password, label: "Current password",
             hint: "Needed to confirm your changes",
             required: true,
@@ -40,7 +40,7 @@
   <% end %>
 
   <!-- Delete account -->
-  <div class="text-center">
+  <div class="text-center text-readable">
     <%= button_to "Delete my account", registration_path(resource_name), method: :delete,
           class: "btn btn-link text-danger small",
           form: { data: { turbo_confirm: "Are you sure? All your chats will be deleted." } } %>
