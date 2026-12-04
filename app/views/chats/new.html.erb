@@ -9,7 +9,7 @@
         <%= form_with url: chats_path, method: :post do |f| %>
           <%= f.text_area :content, rows: 4, class: "form-control mb-3",
                 placeholder: "Ex : What's a good game to play with friends?" %>
-          <%= f.submit "Start", class: "btn btn-outline-primary w-100" %>
+          <%= f.submit "Start", class: "btn btn-success rounded-pill w-100" %>
         <% end %>
       </div>
     </div>
@@ -27,7 +27,7 @@
 
           <%= f.text_area :content, rows: 2, class: "form-control mb-3",
                 placeholder: "Anything else? (optional)" %>
-          <%= f.submit "Find my game", class: "btn btn-primary w-100" %>
+          <%= f.submit "Find my game", class: "btn btn-success rounded-pill w-100" %>
         <% end %>
       </div>
     </div>

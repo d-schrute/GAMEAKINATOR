@@ -1,26 +1,29 @@
-<div class="sidebar-retro">
+<div class="sidebar-retro" data-toggle-target="hideable">
   <div class="d-flex justify-content-between align-items-center mb-3">
-    <h2 class="h5 m-0">My chats</h2>
+  <h2 class="h5 m-0 text-readable" >My chats</h2>
+  <div class="d-flex align-items-center gap-3">
     <%= link_to new_chat_path, class: "text-success fs-5", title: "New chat" do %>
       <i class="fa-solid fa-circle-plus"></i>
     <% end %>
+    <%= link_to "#", class: "sidebar-toggle fs-5", title: "Hide sidebar",
+                data: { action: "click->toggle#call", toggle_target: "icon" } do %>
+      <i class="fa-regular fa-square-caret-left"></i>
+    <% end %>
   </div>
-
+</div>
   <% chats = current_user.chats.order(updated_at: :desc) %>
-
   <% if chats.empty? %>
     <p class="text-muted small">No chats yet.</p>
   <% else %>
     <% chats.each do |chat| %>
       <% active = current_page?(chat_path(chat)) %>
       <div class="sidebar-chat d-flex align-items-center mb-1 <%= 'active' if active %>">
-        <%= link_to chat.title, chat_path(chat), class: "sidebar-link flex-grow-1 text-truncate px-2 py-2" %>
-
+        <%= link_to chat.title, chat_path(chat), class: "sidebar-link flex-grow-1 text-truncate px-2 py-2 text-readable" %>
         <% if active %>
           <%= button_to chat_path(chat), method: :delete,
-                class: "btn btn-sm border-0 text-white",
+                class: "btn btn-sm border-0 text-danger",
                 form: { data: { turbo_confirm: "Delete this chat?" } } do %>
-            <i class="fa-solid fa-circle-xmark"></i>
+            <i class="fa-solid fa-xmark"></i>
           <% end %>
         <% end %>
       </div>

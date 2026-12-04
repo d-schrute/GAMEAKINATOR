@@ -43,3 +43,27 @@
     color: white;
   }
 }
+
+// Pfeil zum Zuklappen (in der Sidebar)
+.sidebar-toggle {
+  color: rgba(white, 0.8);
+
+  &:hover {
+    color: $retro-yellow;
+  }
+}
+
+// Pfeil zum Aufklappen (nur sichtbar, wenn die Sidebar zu ist)
+.sidebar-open {
+  height: calc(100vh - #{$navbar-height});
+  position: sticky;
+  top: $navbar-height;
+  padding: 1rem 0.5rem;
+  background-color: $retro-dark;
+  color: $retro-yellow;
+  font-size: 1.25rem;
+
+  &:hover {
+    color: white;
+  }
+}

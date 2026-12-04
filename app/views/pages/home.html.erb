@@ -3,11 +3,11 @@
   <!-- Hero -->
   <div class="text-center mb-5">
     <h1 class="display-5 fw-bold mb-3">🎮 Find your next favorite game</h1>
-    <p class="lead text-muted mb-4">
+    <p class="lead text-readable mb-4">
       GameAkinator is your AI gaming buddy. Tell it what you like, it finds the perfect game for you.
     </p>
     <% if user_signed_in? %>
-      <%= link_to "Start a chat", new_chat_path, class: "btn btn-success btn-lg rounded-pill px-5" %>
+      <%= link_to "Start a chat", new_chat_path, class: "btn btn-success btn-lg rounded-pill px-5 text-readable" %>
     <% else %>
       <%= link_to "Get started, it's free", new_user_registration_path, class: "btn btn-success btn-lg rounded-pill px-5" %>
     <% end %>
@@ -16,7 +16,7 @@
   <!-- Daily suggestions -->
   <% if @daily_suggestions.any? %>
     <h2 class="fw-bold mb-1">🔥 Today's picks</h2>
-    <p class="text-muted mb-4">6 games chosen by our AI, renewed every day.</p>
+    <p class="text-readable mb-4">6 games chosen by our AI, renewed every day.</p>
 
     <div class="row g-4">
       <% @daily_suggestions.each do |game| %>
@@ -29,19 +29,19 @@
             <% end %>
 
             <div class="card-body">
-              <h3 class="h5 fw-bold mb-2"><%= game.game_title %></h3>
+              <h3 class="h5 fw-bold mb-2 text-readable"><%= game.game_title %></h3>
               <div class="mb-2">
-                <span class="badge rounded-pill text-bg-primary"><%= game.genre %></span>
-                <span class="badge rounded-pill text-bg-light border"><%= game.platform %></span>
+                <span class="badge rounded-pill text-bg-primary text-readable"><%= game.genre %></span>
+                <span class="badge rounded-pill text-bg-light border text-readable"><%= game.platform %></span>
               </div>
-              <p class="text-muted small m-0"><%= game.reason %></p>
+              <p class="text-readable small m-0"><%= game.reason %></p>
             </div>
           </div>
         </div>
       <% end %>
     </div>
 
-    <p class="text-center text-muted small mt-4">
+    <p class="text-center text-muted small mt-4 text-readable">
       Game data and images from <%= link_to "RAWG", "https://rawg.io", target: "_blank" %>
     </p>
   <% end %>

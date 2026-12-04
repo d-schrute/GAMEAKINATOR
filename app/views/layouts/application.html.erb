@@ -23,14 +23,14 @@
     <%= javascript_importmap_tags %>
   </head>
 
-  <body>
 <body>
   <%= render "shared/navbar" %>
   <%= render "shared/flashes" %>
 
   <% if user_signed_in? %>
-    <div class="d-flex">
+    <div class="d-flex" data-controller="toggle">
       <%= render "shared/sidebar" %>
+      <%= render "shared/sidebar_icons" %>
       <main class="flex-grow-1">
         <%= yield %>
       </main>
@@ -39,6 +39,5 @@
     <%= yield %>
   <% end %>
 </body>
-  </body>
 
 </html>
