@@ -19,13 +19,11 @@
       <% active = current_page?(chat_path(chat)) %>
       <div class="sidebar-chat d-flex align-items-center mb-1 <%= 'active' if active %>">
         <%= link_to chat.title, chat_path(chat), class: "sidebar-link flex-grow-1 text-truncate px-2 py-2 text-readable" %>
-        <% if active %>
           <%= button_to chat_path(chat), method: :delete,
-                class: "btn btn-sm border-0 text-danger",
+                class: "btn btn-sm border-0 text-danger sidebar-delete",
                 form: { data: { turbo_confirm: "Delete this chat?" } } do %>
             <i class="fa-solid fa-xmark"></i>
           <% end %>
-        <% end %>
       </div>
     <% end %>
   <% end %>
