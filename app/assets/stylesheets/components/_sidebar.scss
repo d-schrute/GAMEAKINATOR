@@ -22,8 +22,15 @@
   .sidebar-chat {
     border-radius: $border-radius;
 
+    .sidebar-delete {
+      opacity: 0
+    }
+
     &:hover {
       background-color: rgba(white, 0.08);
+
+    .sidebar-delete {opacity: 1
+    }
     }
 
     // Der Chat, der gerade offen ist
